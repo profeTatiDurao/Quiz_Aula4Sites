@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Quiz - HTML, CSS e JS</title>
+ <style>
+  body {
+   font-family: Arial, sans-serif;
+   background-color: #1e1e2f;
+   color: #f0f0f0;
+   text-align: center;
+   padding: 20px;
+  }
+  .container {
+   background: #2b2b3d;
+   padding: 30px;
+   width: 450px;
+   margin: auto;
+   border-radius: 10px;
+   box-shadow: 0 0 15px rgba(0,255,255,0.3);
+  }
+  h1 {
+   margin-bottom: 20px;
+   color: #00ffff;
+  }
+  .pergunta {
+   text-align: left;
+   margin-bottom: 20px;
+   padding: 10px;
+   border-left: 3px solid #00ffff;
+   background-color: #242436;
+   border-radius: 5px;
+  }
+  button {
+   padding: 10px 20px;
+   background-color: #00ffff;
+   color: #1e1e2f;
+   font-weight: bold;
+   border: none;
+   border-radius: 5px;
+   cursor: pointer;
+   transition: 0.3s;
+  }
+  button:hover {
+   background-color: #00b3b3;
+  }
+  #resultado {
+   font-weight: bold;
+   margin-top: 20px;
+   color: #00ffff;
+  }
+  .correto {
+   color: #00ff7f;
+   font-weight: bold;
+  }
+  .errado {
+   color: #ff4040;
+   font-weight: bold;
+  }
+ </style>
+</head>
+<body>
+ <div class="container">
+  <h1>Quiz - Jogo da Memória</h1>
+  
+  <form id="quizForm">
+  <div class="pergunta" id="q1box">
+   <p>1) Qual é o principal objetivo da função `virarCarta`?</p>
+   <label><input type="radio" name="q1" value="a"> Resetar o jogo.</label><br>
+   <label><input type="radio" name="q1" value="b"> Criar um novo elemento HTML.</label><br>
+   <label><input type="radio" name="q1" value="c"> Mudar a imagem da carta quando ela é clicada.</label><br>
+   <label><input type="radio" name="q1" value="d"> Lidar com a lógica de jogo quando uma carta é virada.</label>
+  </div>
+
+  <div class="pergunta" id="q2box">
+   <p>2) Para que serve a linha de código `bloqueado = true` dentro da função `virarCarta`?</p>
+   <label><input type="radio" name="q2" value="a"> Para travar a tela e o usuário não conseguir clicar em nada.</label><br>
+   <label><input type="radio" name="q2" value="b"> Para impedir que o jogador vire mais de duas cartas ao mesmo tempo.</label><br>
+   <label><input type="radio" name="q2" value="c"> Para embaralhar as cartas novamente.</label><br>
+   <label><input type="radio" name="q2" value="d"> Para contar quantos pares foram encontrados.</label>
+  </div>
+
+  <div class="pergunta" id="q3box">
+   <p>3) Em qual momento a variável `movimentos` é incrementada?</p>
+   <label><input type="radio" name="q3" value="a"> A cada carta virada.</label><br>
+   <label><input type="radio" name="q3" value="b"> A cada par de cartas viradas, independentemente de serem iguais.</label><br>
+   <label><input type="radio" name="q3" value="c"> Somente quando um par é encontrado.</label><br>
+   <label><input type="radio" name="q3" value="d"> Quando a função `iniciarJogo` é chamada.</label>
+  </div>
+
+  <div class="pergunta" id="q4box">
+   <p>4) Como a função `checarVitoria` verifica se o jogo terminou?</p>
+   <label><input type="radio" name="q4" value="a"> Ela verifica se a quantidade de cartas viradas é igual ao número total de cartas.</label><br>
+   <label><input type="radio" name="q4" value="b"> Ela checa se o jogador encontrou todos os pares de cartas.</label><br>
+   <label><input type="radio" name="q4" value="c"> Ela conta o número de movimentos.</label><br>
+   <label><input type="radio" name="q4" value="d"> Ela só é chamada quando o jogador clica em todas as cartas.</label>
+  </div>
+
+  <div class="pergunta" id="q5box">
+   <p>5) O que a linha de código `tabuleiro.appendChild(carta)` faz?</p>
+   <label><input type="radio" name="q5" value="a"> Remove uma carta do tabuleiro.</label><br>
+   <label><input type="radio" name="q5" value="b"> Adiciona um novo elemento HTML (`carta`) ao elemento `tabuleiro`.</label><br>
+   <label><input type="radio" name="q5" value="c"> Limpa o conteúdo do tabuleiro.</label><br>
+   <label><input type="radio" name="q5" value="d"> Esconde a carta do tabuleiro.</label>
+  </div>
+
+   <button type="button" onclick="corrigir()">Enviar Respostas</button>
+  </form>
+
+  <p id="resultado"></p>
+ </div>
+
+ <script>
+  function corrigir() {
+   let respostasCorretas = {
+    q1: "d", 
+    q2: "b",
+    q3: "b",
+    q4: "a",
+    q5: "b" 
+   };
+
+   let pontos = 0;
+   let total = 5;
+   let form = document.getElementById("quizForm");
+
+   for (let q in respostasCorretas) {
+    let resposta = form[q].value;
+    let box = document.getElementById(q + "box");
+
+    let antigo = box.querySelector(".feedback");
+    if (antigo) antigo.remove();
+
+    let feedback = document.createElement("p");
+    feedback.classList.add("feedback");
+
+    if (resposta === respostasCorretas[q]) {
+     pontos++;
+     feedback.textContent = "✅ Correto!";
+     feedback.classList.add("correto");
+    } else {
+     feedback.textContent = `❌ Errado. A resposta correta é: ${respostasCorretas[q].toUpperCase()}`;
+     feedback.classList.add("errado");
+    }
+
+    box.appendChild(feedback);
+   }
+
+   document.getElementById("resultado").textContent = 
+    `Você acertou ${pontos} de ${total} questões.`;
+  }
+ </script>
+</body>
+</html>
